@@ -9,10 +9,9 @@ author: "Dylan M. Ayres, Jacob A. Serrano, Dr. Amy Wiles"
 ```{r Tidyverse, include=FALSE, echo=FALSE, message=FALSE, results='hide', warning=FALSE, error=FALSE}
 library(tidyverse)
 library(ggplot2)
-library(kableExtra)
+# library(kableExtra)
 library(ggrepel)
 library(ggforce)
-library(Hmisc)
 ```
 
 ```{r date conversion, include=FALSE, eval=FALSE}

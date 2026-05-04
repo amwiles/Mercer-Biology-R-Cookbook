@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "Intro.html",
+    "href": "Intro.html",
+    "title": "Introduction to RStudio",
+    "section": "",
+    "text": "Hello and welcome to the Complete Guide to R for Bioinformatics! In this cookbook, we will be discussing type of graphs that are useful for representing genomic data in RStudio. We will be guiding you throughout the coding processes and explaining what the lines of code do, such that you will be able to create representations of your data regardless of experience with R.\nIn this chapter of the cookbook, we will be discussing fundamental concepts of RStudio to prepare you for more complex code later in this resource. The FIRST priority when building a code is installing and/or loading code functions called libraries. You might be thinking, “What are libraries?” Well, libraries are collections of coded functions and arguments that are combined together. In many cases, these packages can be installed to perform new processes that RStudio is not inherently capable of. In other cases, it may take a more complex process through base R and make the process easier or less intensive. The way we install libraries is using a function called install.packages(\"\") which is an inherent process in R. You might notice the two quotation marks that were located inside the parentheses. This is how we write names in R and we specify the packages that we want to install between the quotation marks, in this case."
+  },
+  {
+    "objectID": "Intro.html#naming-colors",
+    "href": "Intro.html#naming-colors",
+    "title": "Introduction to RStudio",
+    "section": "Naming Colors",
+    "text": "Naming Colors\n  To do this the easiest, you can simply use the name of the color you want to use. An example will be shown below\n\n\"red\"\n\"blue\"\n\"green\""
+  },
+  {
+    "objectID": "Intro.html#color-range",
+    "href": "Intro.html#color-range",
+    "title": "Introduction to RStudio",
+    "section": "Color range",
+    "text": "Color range\n  Another option that we can use for colors is to use the name and a number afterwards. The colors would be variations of the strength of colors. This can be used to make a custom gradient or to specify hues of colors in regard to strength of expression. More of this is talked about in Pheatmap. This is mainly used in the white-black gradients\n\n\"grey10\""
+  },
+  {
+    "objectID": "Intro.html#hex-colors",
+    "href": "Intro.html#hex-colors",
+    "title": "Introduction to RStudio",
+    "section": "Hex Colors",
+    "text": "Hex Colors\n  Another way that we can specify colors using RStudio is to use the hex codes of the color that you want to use. This can be useful for using known and recognized colors for colorblind individuals without having to import extra packages and hope that the packages work together. To do so, you can follow the example below:\n\n\"#304782\"\n\"#098246\"\n\"#982157\""
+  },
+  {
+    "objectID": "Intro.html#hues",
+    "href": "Intro.html#hues",
+    "title": "Introduction to RStudio",
+    "section": "Hues",
+    "text": "Hues\n  The final way to specify a color that we will describe in this chapter is to use a package called colorspace. This allows us to specify certain hues of the color gradient to use. An example is shown below:\n\ninstall.packages(\"colorspace\")\nlibrary(colorspace)\nmy_color <- sequential_hcl(5, palette = \"Blues\")[3]\n\n  This will produce an object with a hex color code. The hex color code for the above shade of blue is shown below:\n\n\"#7FABD3\"\n\n  Most default colors in R can be found using the R color cheatsheet"
+  },
+  {
+    "objectID": "Intro.html#themes",
+    "href": "Intro.html#themes",
+    "title": "Introduction to RStudio",
+    "section": "Themes",
+    "text": "Themes\n  In RStudio, there is a default theme that is applied to graphs when no theme is specified. This theme is theme_gray(). You can use a code structure similar to that of the code window shown below:\n\nmtcars2 %>% \n  ggplot(aes(x=wt, y=mpg, color=gear))+\n  geom_point()+\n  labs(\n    title = \"Fuel economy declines as weight increases\",\n    subtitle = \"(1973-74)\",\n    caption = \"Data from the 1974 Motor Trend US magazine.\",\n    tag = \"Figure 1\",\n    x = \"Weight (1000 lbs)\",\n    y = \"Fuel economy (mpg)\",\n    color = \"Gears\")+\n  theme_gray()\n\n\n\n\n\n\n\n\n\n\n  The default theme_gray() has a darker gray background with white lines to signify axis tick marks and the midpoint for minor tick marks. However, this theme is not always the easiest to read. Another option that enhances the readibility of your graphs is theme_bw() which is shown below:\n\n\n\n\n\n\n\n\n\n  This theme swaps the white with the gray and makes the lines a little more visible. This theme also matches the background of your graph with the background of the default window in R. Another theme that has a similar style is that of theme_linedraw(). Which is shown below:\n\n\n\n\n\n\n\n\n\n  This theme really highlights the importance of the minor and major tick marks of your graphs by changing the light gray lines into solid black lines instead. If the hard edges of these graphs do not match the style of your presentation, you can also use theme_minimal, which is shown below:\n\n\n\n\n\n\n\n\n\n  This theme removes the harder lines surrounding the plot and returns to the classic white background and gray axis tick marks. This theme can be useful if you are using multiple plots together, as shown in later chapters likeHyrda or in Violin. The final theme can be used more to show a general trend without focusing on the other details involved in the previous themes by using theme_clasic() as shown below:\n\n\n\n\n\n\n\n\n\n  You can also separate the conditions of a data set by using facet_grid() and it will apply the themes chosen. An example is shown below:\n\nmtcars2 %>% \n  ggplot(aes(x=wt, y=mpg, color=gear))+\n  geom_point()+\n  labs(\n    title = \"Fuel economy declines as weight increases\",\n    subtitle = \"(1973-74)\",\n    caption = \"Data from the 1974 Motor Trend US magazine.\",\n    tag = \"Figure 1\",\n    x = \"Weight (1000 lbs)\",\n    y = \"Fuel economy (mpg)\",\n    color = \"Gears\")+\n  theme_gray()+\n  facet_grid(vs ~ am)"
+  },
+  {
+    "objectID": "Intro.html#summarize",
+    "href": "Intro.html#summarize",
+    "title": "Introduction to RStudio",
+    "section": "Summarize",
+    "text": "Summarize\n  The summarize function reduces multiple values down to a single summarized value. For instance, it can achieve the mean, median, mode, standard deviation, and many other values. However, you must also provide a name for the values you want summarized. A list of values will be shown below:\n\n\n\n\nArgument\nExample\n\n\n\n\nmean\nmean = mean(value)\n\n\nmedian\nmedian = median(value)\n\n\nsd\nsd = sd(value)\n\n\nIQR\nIQR = IQR(value)\n\n\nmad\nmad = mad(value)\n\n\nmin\nmin = min(value)\n\n\nmax\nmax = max(value)\n\n\nfirst\nfirst = first(value)\n\n\nlast\nlast = last(value)\n\n\nnth\nnth = nth(value)\n\n\nn\nn = n(value)\n\n\nn_distinct\nn_distinct = n_distinct(value)\n\n\nany\nany = any(value)\n\n\nall\nall = all(value)\n\n\n\n\n  After using this value, you can incorporate it into the ggplot functions shown above in the Themes section. For example:\n\nmtcars %>%\n  group_by(gear) %>% \n  summarize(\n    mean_mpg = mean(mpg),\n    mean_wt = mean(wt)\n  ) %>% \n  ggplot(aes(x = mean_wt, y = mean_mpg, color = as.factor(gear))) +\n  geom_point(size = 5) +\n  labs(\n    title = \"Average Fuel Economy by Gear Group\",\n    x = \"Mean Weight (1000 lbs)\",\n    y = \"Mean Fuel Economy (mpg)\",\n    color = \"Gears\") +\n  theme_gray()\n\n\n\n\n\n\n\n\n\n\n  You can see that this severely limited the values available to plot. This is due to the group_by() feature that selected only based on gears available. If you have a larger amount of data and variables, summarize can help explain and show many qualities of your data set."
+  }
+]
