@@ -44,7 +44,7 @@ if (current_path != new_path) {
 ```
 
 ```{r data creation, echo = FALSE, results = 'hide', warning = FALSE}
-Verification_Data <- readxl::read_excel("C:/Users/dylan/Documents/R development/Heatmap/Copy of Verification Data.xlsx")
+Verification_Data <- readxl::read_excel("/Users/wiles_lab/Documents/Dylan's Code/Mercer-Biology-R-Cookbook/Copy of Verification Data.xlsx")
 df_box <- Verification_Data[-c(1:288),]
 delete_1 <- "_rep1$"
 delete_2 <- "_rep2$"

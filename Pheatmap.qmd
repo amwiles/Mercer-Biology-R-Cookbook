@@ -62,7 +62,7 @@ To learn how to download file types in R, check out the File Download Instructio
 
 ```{r Viewing Data}
 
-Data_hm_g1_r1 <- readxl::read_excel("~/R development/Data/Heat Map - A1 2401.xlsx")
+Data_hm_g1_r1 <- readxl::read_excel("/Users/wiles_lab/Documents/Dylan's Code/Mercer-Biology-R-Cookbook/Heat Map - A1 2401.xlsx")
 
 grouped_data <- Data_hm_g1_r1
 

@@ -19,7 +19,7 @@ library(scales)
 
 
 ```{r Data Creation, echo = FALSE, include = FALSE}
-Verification_Data <- readxl::read_excel("C:/Users/dylan/Documents/R development/Heatmap/Copy of Verification Data.xlsx")
+Verification_Data <- readxl::read_excel("/Users/wiles_lab/Documents/Dylan's Code/Mercer-Biology-R-Cookbook/Copy of Verification Data.xlsx")
 df_big <- Verification_Data
 df_big <- df_big %>%
   separate(col = verification_position_hr, into = c("ver_pos", "_hr"), sep = "_") %>%

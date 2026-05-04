@@ -9,7 +9,7 @@ author: "Dylan M. Ayres, Jacob A. Serrano, Dr. Amy Wiles"
 ```{r Tidyverse, include=FALSE, echo=FALSE, message=FALSE, results='hide', warning=FALSE, error=FALSE}
 library(tidyverse)
 library(ggplot2)
-# library(kableExtra)
+library(kableExtra)
 library(ggrepel)
 library(ggforce)
 ```
@@ -34,7 +34,7 @@ if (current_path != new_path) {
 ```
 
 ```{r ggplot2 Data, include=FALSE, echo=FALSE}
-Verification_Data <- readxl::read_excel("C:/Users/dylan/Documents/R development/Heatmap/Copy of Verification Data.xlsx")
+Verification_Data <- readxl::read_excel("/Users/wiles_lab/Documents/Dylan's Code/Mercer-Biology-R-Cookbook/Copy of Verification Data.xlsx")
 df_sina <- Verification_Data[-c(1:288),]
 delete_1 <- "_rep1$"
 delete_2 <- "_rep2$"
